@@ -5,7 +5,7 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="csrf-token" content="{{ csrf_token() }}">
-    <title>{{ $title ? $title." – NONOX" : 'NONOX Ekonomisystem' }}</title>
+    <title>{{ $title ? $title." – Websmedjan" : 'Websmedjan Bokföring' }}</title>
     @include('partials.favicon')
     <style>
         /*
@@ -13,35 +13,37 @@
          * frontend has been built (npm run build).
          */
         :root {
-            --paper: #f7f5f0;
+            --paper: #f7f3ec;
             --card: #ffffff;
-            --ink: #17171a;
-            --muted: #625d55;
-            --line: #e4dfd5;
-            --accent: #d4330b;
+            --ink: #211c18;
+            --muted: #665c53;
+            --line: #ded6c9;
+            --accent: #a84a22;
             --accent-ink: #ffffff;
-            --accent-soft: #ffe5db;
-            --good: #2f6b3a;
-            --good-soft: #e5f0e6;
+            --accent-soft: #f3e1d6;
+            --good: #3d5b47;
+            --good-soft: #dce6de;
+            --fel: #a3302b;
             --field: #ffffff;
-            --code: #f1eee7;
+            --code: #efe9df;
             color-scheme: light;
         }
 
         @media (prefers-color-scheme: dark) {
             :root {
-                --paper: #17171a;
-                --card: #202024;
-                --ink: #f2efe9;
-                --muted: #b2aba0;
-                --line: #36322c;
-                --accent: #ff6a42;
-                --accent-ink: #1a0f0c;
-                --accent-soft: #3d1a10;
-                --good: #8fc79a;
-                --good-soft: #1f2e22;
-                --field: #1a1816;
-                --code: #2b2824;
+                --paper: #171412;
+                --card: #221e1b;
+                --ink: #f2ece4;
+                --muted: #b4a99d;
+                --line: #3a332d;
+                --accent: #e4895a;
+                --accent-ink: #1a1310;
+                --accent-soft: #3a2419;
+                --good: #8fb79c;
+                --good-soft: #1f2b23;
+                --fel: #ee8a80;
+                --field: #110f0d;
+                --code: #110f0d;
                 color-scheme: dark;
             }
         }
@@ -52,7 +54,7 @@
             min-height: 100vh;
             background: var(--paper);
             color: var(--ink);
-            font: 16px/1.55 ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+            font: 16px/1.6 "Source Sans 3", "Segoe UI", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
             font-variant-numeric: tabular-nums;
             -webkit-font-smoothing: antialiased;
         }
@@ -61,7 +63,9 @@
         .brand img { height: 2.25rem; width: auto; display: block; }
         h1 { letter-spacing: -0.02em; }
         .brand span { color: var(--muted); font-size: .95rem; padding-left: .75rem; border-left: 1px solid var(--line); }
-        .card { background: var(--card); border: 1px solid var(--line); border-radius: 28px; padding: 2.25rem; }
+        .brand .wordmark { font-family: "Fraunces", Georgia, "Times New Roman", serif; font-weight: 600; font-size: 1.4rem; color: var(--ink); }
+        h1, h2 { font-family: "Fraunces", Georgia, "Times New Roman", serif; font-weight: 600; }
+        .card { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 2.25rem; }
         h1 { font-size: 1.75rem; line-height: 1.25; margin: 0 0 .5rem; letter-spacing: -.01em; }
         h2 { font-size: 1.15rem; margin: 0 0 .25rem; }
         p { margin: 0 0 1rem; }
@@ -78,7 +82,7 @@
         input[type=text], input[type=email], select {
             width: 100%; padding: .7rem .8rem; font: inherit; color: var(--ink);
             /* The field's edge stands out 3:1 in light and dark mode (WCAG 1.4.11). */
-            background: var(--field); border: 1px solid #8a837d; border-radius: 12px;
+            background: var(--field); border: 1px solid #8a837d; border-radius: 4px;
         }
         input:focus, select:focus, button:focus-visible, a:focus-visible {
             outline: 3px solid color-mix(in srgb, var(--accent) 45%, transparent); outline-offset: 1px; border-color: var(--accent);
@@ -88,11 +92,11 @@
         .choice { display: flex; align-items: center; gap: .6rem; padding: .7rem .8rem; border: 1px solid var(--line); border-radius: 8px; cursor: pointer; font-weight: 500; }
         .choice:has(input:checked) { border-color: var(--accent); background: var(--accent-soft); }
         .choice input { accent-color: var(--accent); width: 1.1rem; height: 1.1rem; margin: 0; }
-        .error { color: var(--accent); font-size: .9rem; margin-top: .35rem; font-weight: 500; }
+        .error { color: var(--fel); font-size: .9rem; margin-top: .35rem; font-weight: 500; }
         .actions { display: flex; flex-wrap: wrap; align-items: center; gap: .75rem; margin-top: 1.75rem; }
         .button {
             display: inline-flex; align-items: center; justify-content: center; gap: .5rem;
-            padding: .8rem 1.4rem; border-radius: 12px; border: 1px solid transparent;
+            padding: .8rem 1.4rem; border-radius: 8px; border: 1px solid transparent;
             background: var(--accent); color: var(--accent-ink); font: inherit; font-weight: 600;
             text-decoration: none; cursor: pointer;
         }
@@ -100,13 +104,13 @@
         .button.wide { width: 100%; }
         .link { background: none; border: 0; padding: 0; color: var(--muted); font: inherit; text-decoration: underline; cursor: pointer; }
         .notice { background: var(--good-soft); color: var(--good); border-radius: 8px; padding: .8rem 1rem; font-size: .9rem; margin-bottom: 1.25rem; }
-        .problem { border-left: 4px solid var(--accent); padding-left: 1rem; margin: 1.5rem 0; }
+        .problem { border-left: 4px solid var(--fel); padding-left: 1rem; margin: 1.5rem 0; }
         pre.command { background: var(--code); border-radius: 8px; padding: .8rem 1rem; overflow-x: auto; font: .85rem/1.5 ui-monospace, SFMono-Regular, Menlo, monospace; white-space: pre; margin: .5rem 0 1rem; }
         details { margin-top: 1.5rem; color: var(--muted); font-size: .9rem; }
         summary { cursor: pointer; }
         .facts { list-style: none; padding: 0; margin: 1.5rem 0 0; display: grid; gap: .75rem; }
         .facts li { display: flex; gap: .75rem; }
-        .facts li::before { content: ""; flex: none; width: .5rem; height: .5rem; margin-top: .55rem; border-radius: 50%; background: var(--accent); }
+        .facts li::before { content: ""; flex: none; width: .5rem; height: .5rem; margin-top: .55rem; border-radius: 50%; background: var(--good); }
         footer { margin-top: 2rem; text-align: center; color: var(--muted); font-size: .85rem; }
         @media (max-width: 30rem) { .card { padding: 1.5rem 1.25rem; } h1 { font-size: 1.5rem; } }
     </style>
@@ -114,13 +118,13 @@
 </head>
 <body>
     <div class="shell">
-        <header class="brand"><picture><source srcset="{{ asset('brand/nonox-light.svg') }}" media="(prefers-color-scheme: dark)"><img src="{{ asset('brand/nonox.svg') }}" alt="NONOX"></picture><span>Ekonomisystem</span></header>
+        <header class="brand"><img src="{{ asset('brand/websmedjan-mark.svg') }}" alt=""><strong class="wordmark">Websmedjan</strong><span>Bokföring</span></header>
 
         <main id="main">
             {{ $slot }}
         </main>
 
-        <footer>Fri programvara under AGPL-3.0. Din data stannar hos dig.<br><span style="font-variant-numeric:tabular-nums">NONOX {{ App\Support\Build\BuildInfo::line() }}</span></footer>
+        <footer>Bygger på NONOX, fri programvara under AGPL-3.0. Din data stannar hos dig.<br><span style="font-variant-numeric:tabular-nums">NONOX {{ App\Support\Build\BuildInfo::line() }}</span></footer>
     </div>
 
     <x-ui.toaster />

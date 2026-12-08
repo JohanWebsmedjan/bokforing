@@ -9,7 +9,7 @@
 <style>#nx-consent[hidden],#nx-consent [hidden]{display:none!important}</style>
 <div id="nx-consent" role="dialog" aria-modal="false" aria-labelledby="nx-consent-title" hidden style="position:fixed;left:16px;right:16px;bottom:16px;z-index:200;display:flex;justify-content:center;pointer-events:none;font-family:Inter,system-ui,sans-serif">
   <div style="pointer-events:auto;width:100%;max-width:760px;max-height:calc(100vh - 32px);overflow-y:auto;background:#15171C;color:#F7F5F0;border-radius:22px;padding:22px 24px;box-shadow:0 30px 60px -20px rgba(0,0,0,.45)">
-    <p id="nx-consent-title" style="margin:0;font-weight:700;font-size:16px">Cookies på NONOX</p>
+    <p id="nx-consent-title" style="margin:0;font-weight:700;font-size:16px">Cookies på Websmedjan Bokföring</p>
     <p style="margin:8px 0 0;font-size:14.5px;line-height:1.55;color:#D9D7D1">Vi använder bara cookies som behövs för att sidan och inloggningen ska fungera. Ingen spårning, ingen annonsering. Du kan ändra ditt val när du vill. <a href="{{ route('cookies') }}" style="color:#FF8A6D">Läs mer om cookies</a></p>
     <form id="nx-consent-settings" hidden style="margin-top:14px;display:flex;flex-direction:column;gap:10px">
       @foreach($categories as $category)

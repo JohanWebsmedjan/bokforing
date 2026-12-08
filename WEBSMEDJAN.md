@@ -21,6 +21,7 @@ Håll listan aktuell. Ju färre ändringar i NONOX egna filer, desto enklare bli
 | `resources/views/partials/favicon.blade.php` | W-märket som favicon, appnamn och temafärg |
 | `resources/views/start/partials/cookie-banner.blade.php` | Rubriken "Cookies på Websmedjan Bokföring" |
 | `public/brand/websmedjan-mark.svg` | Ny fil: W-märket |
+| `public/.htaccess` | Ny fil: Laravels omskrivningsregler, behövs för Apache i Plesk |
 | `scripts/websmedjan/` | Ny mapp: våra driftskript |
 
 Egna funktioner byggs som en egen modul i `app/Modules/Websmedjan` och kopplas in med en rad i `bootstrap/providers.php`.
